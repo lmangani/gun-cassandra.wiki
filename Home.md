@@ -37,7 +37,7 @@ GET gun_db/_search
 ```json
 GET gun_db/_search
 {
-  "size": 10,
+  "size": 0,
   "aggs": {
     "by_range": {
       "range": {
@@ -55,14 +55,21 @@ GET gun_db/_search
             "field": "soul"
           },
           "aggs": {
-            "field": {
+            "relation": {
               "terms": {
-                "field": "field"
+                "field": "relation"
               },
               "aggs": {
-                "value": {
+                "field": {
                   "terms": {
-                    "field": "value"
+                    "field": "field"
+                  },
+                  "aggs": {
+                    "value": {
+                      "terms": {
+                        "field": "value"
+                      }
+                    }
                   }
                 }
               }
