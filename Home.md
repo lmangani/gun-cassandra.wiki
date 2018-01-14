@@ -8,7 +8,7 @@ Always make sure keyspace is correctly configured for Elassandra indexing.
 ALTER KEYSPACE gun_db WITH REPLICATION = { 'class' : 'NetworkTopologyStrategy', 'DC1' : 1 } AND DURABLE_WRITES = true ;
 ```
 Create mapping for `gun_db.gun_data` with field auto-discovery and custom index on field `soul`:
-```
+```json
 PUT gun_db
 {
   "mappings": {
@@ -23,8 +23,18 @@ PUT gun_db
   }
 }
 ```
-### Query Gun-Cassandra from ES Aggregation
+### Query Gun-Cassandra data from ES API
+```json
+GET gun_db/_search
+{
+    "query" : {
+        "match_all" : {}
+    }
+}
+
 ```
+#### Using Aggregations
+```json
 GET gun_db/_search
 {
   "size": 10,
