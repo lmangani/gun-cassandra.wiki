@@ -1,6 +1,6 @@
 # Gun-Cassandra
 
-## Cheat-Sheet
+## Elassandra Cheat-Sheet
 
 ### Index Gun-Cassandra data in ES
 Always make sure keyspace is correctly configured for Elassandra indexing.
